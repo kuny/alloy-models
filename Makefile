@@ -1,6 +1,17 @@
-.PHONY: booking
-all: booking
+.PHONY: help booking
+all: booking trafficLight
+
+help:
+	@echo "make            - execute all models"
+	@echo "make all        - execute all models"
+	@echo "make booking    - execute models/booking.als"
 
 booking:
+	@echo ""
 	@echo "🐢 execute models/booking.als"
 	@cd models && rm -rf booking && alloy exec booking.als
+
+trafficLight:
+	@echo ""
+	@echo "🐢 execute models/trafficLight.als"
+	@cd models && rm -rf trafficLight && alloy exec trafficLight.als

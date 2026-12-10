@@ -11,9 +11,9 @@ help:
 booking:
 	@echo ""
 	@echo "🐢 execute models/booking.als 🐢"
-	@cd models && rm -rf booking && alloy exec booking.als
+	@cd models && rm -rf booking && JDK_JAVA_OPTIONS="--enable-native-access=ALL-UNNAMED" alloy exec booking.als
 
 trafficLight:
 	@echo ""
 	@echo "🐢 execute models/trafficLight.als 🐢"
-	@cd models && rm -rf trafficLight && alloy exec trafficLight.als
+	@cd models && rm -rf trafficLight && JDK_JAVA_OPTIONS="--enable-native-access=ALL-UNNAMED" alloy exec trafficLight.als

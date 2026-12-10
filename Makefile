@@ -1,4 +1,5 @@
 .PHONY: help booking
+
 all: booking trafficLight
 
 help:

@@ -1,4 +1,8 @@
-.PHONY: all help models/booking.als models/trafficLight.als
+.PHONY: \
+	all \
+	help \
+	models/booking.als \
+	models/trafficLight.als
 
 MODELS := models
 ALLOY := JDK_JAVA_OPTIONS="--enable-native-access=ALL-UNNAMED" alloy
@@ -7,7 +11,9 @@ CMD := exec
 ifneq ($(filter $(CMD),exec gui),)
 ifeq ($(CMD),exec)
 
-all: models/booking.als models/trafficLight.als
+all: \
+	models/booking.als \
+	models/trafficLight.als
 
 else
 

@@ -1,5 +1,8 @@
 .PHONY: help booking
 
+DIR := models
+ALLOY := JDK_JAVA_OPTIONS="--enable-native-access=ALL-UNNAMED" alloy exec
+
 all: booking trafficLight
 
 help:
@@ -11,9 +14,9 @@ help:
 booking:
 	@echo ""
 	@echo "🐢 execute models/booking.als 🐢"
-	@cd models && rm -rf booking && JDK_JAVA_OPTIONS="--enable-native-access=ALL-UNNAMED" alloy exec booking.als
+	@cd $(DIR) && rm -rf booking && $(ALLOY) booking.als
 
 trafficLight:
 	@echo ""
 	@echo "🐢 execute models/trafficLight.als 🐢"
-	@cd models && rm -rf trafficLight && JDK_JAVA_OPTIONS="--enable-native-access=ALL-UNNAMED" alloy exec trafficLight.als
+	@cd $(DIR) && rm -rf trafficLight && $(ALLOY) trafficLight.als

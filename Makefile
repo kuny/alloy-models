@@ -22,13 +22,11 @@ all: help
 endif
 
 models/booking.als:
-	@echo ""
-	@echo "🐢 alloy $(CMD) models/booking.als 🐢"
+	@echo "\n🐢 alloy $(CMD) models/booking.als 🐢"
 	@cd $(MODELS) && rm -rf booking && $(ALLOY) $(CMD) booking.als
 
 models/trafficLight.als:
-	@echo ""
-	@echo "🐢 alloy $(CMD) models/trafficLight.als 🐢"
+	@echo "\n🐢 alloy $(CMD) models/trafficLight.als 🐢"
 	@cd $(MODELS) && rm -rf trafficLight && $(ALLOY) $(CMD) trafficLight.als
 
 else

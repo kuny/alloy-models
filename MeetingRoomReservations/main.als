@@ -75,6 +75,6 @@ run {
       b1.status = Cancelled and
       b2.status = Active
   }
-} for 3 but 4 steps
+} for 3 but 4 steps expect 1
 
-check CancelledBookingStaysCancelled for 3 but 4 steps
+check CancelledBookingStaysCancelled for 3 but 4 steps expect 0

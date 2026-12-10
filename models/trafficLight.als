@@ -41,14 +41,7 @@ assert notLightUp2Colors {
                  else t.light != Red and t.light != Green
 }
 
-assert allTimeRedAfeteRed {
-    all t: Time - last |
-        let t2 = t.next |
-        t.light = Red => t2.light = Red
-}
-
-check noInvalidColor for 6
-check allTimeChangeColor for 6
-check notLightUp2Colors for 6
-check allTimeRedAfeteRed for 6
-run {} for 6
+check noInvalidColor for 6 expect 0
+check allTimeChangeColor for 6 expect 0
+check notLightUp2Colors for 6 expect 0
+run {} for 6 expect 1

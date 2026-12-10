@@ -11,8 +11,8 @@ all: models/booking.als models/trafficLight.als
 
 else
 
-all: 
-	@echo "CMD must be exec"
+all: help
+
 endif
 
 models/booking.als:
@@ -25,13 +25,21 @@ models/trafficLight.als:
 	@echo "🐢 alloy $(CMD) models/trafficLight.als 🐢"
 	@cd $(DIR) && rm -rf trafficLight && $(ALLOY) $(CMD) trafficLight.als
 
+else
+
+models/booking.als: help
+
+models/trafficLight.als: help
+
 endif
 
 help:
-	@echo "make                      - execute all models"
-	@echo "make all                  - execute all models"
-	@echo "make models/booking.als              - execute models/booking.als"
-	@echo "make models/trafficLight.als         - execute models/trafficLight.als"
-	@echo "make models/booking.als CMD=gui      - open gui models/booking.als"
-	@echo "make models/trafficLight.als CMD=gui - open gui models/trafficLight.als"
+	@echo ""
+	@echo "usage:"
+	@echo "  make                                 - execute all models"
+	@echo "  make all                             - execute all models"
+	@echo "  make models/booking.als              - execute models/booking.als"
+	@echo "  make models/trafficLight.als         - execute models/trafficLight.als"
+	@echo "  make models/booking.als CMD=gui      - open gui models/booking.als"
+	@echo "  make models/trafficLight.als CMD=gui - open gui models/trafficLight.als"
 

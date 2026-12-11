@@ -1,22 +1,25 @@
 # Alloy 6 Coding Conventions
 
-## 1. 基本方針
+[日本語](CONVENTIONS.ja.md)
 
-- ドメインの概念をそのまま名前にする。
-- 実装方法ではなく、関係・制約・性質を表現する。
-- 名前からモデルの意図を理解できるようにする。
-- 同じ概念にはモデル全体で同じ名前を使用する。
-- 不必要な略語、接頭辞、接尾辞を避ける。
-- 命名には原則として英語を使用する。
+## 1. General Guidelines
 
-## 2. ディレクトリ構造
+- Name elements using terms from the domain.
+- Use names that describe relationships, constraints, and properties. Keep implementation details out of names.
+- Choose names that make the model's intent clear.
+- Use the same name for each concept throughout the model.
+- Avoid unnecessary abbreviations, prefixes, and suffixes.
+- Use English for names by default.
 
-### 2.1 基本構造
+## 2. Directory Structure
+
+### 2.1 Basic Layout
 
 ```text
 alloy-models/
 ├── README.md
 ├── CONVENTIONS.md
+├── CONVENTIONS.ja.md
 ├── Makefile
 ├── models/
 │   ├── booking.als
@@ -30,17 +33,17 @@ alloy-models/
 └── results/
 ```
 
-| ディレクトリ | 用途 |
+| Directory | Purpose |
 |---|---|
-| `models/` | モデル本体 |
-| `experiments/` | 設計実験・検証実験 |
-| `docs/` | 仕様・設計資料 |
-| `results/` | 検証結果・生成物 |
-| `tests/` | 独立した検証用モデル（必要に応じて） |
+| `models/` | Main models |
+| `experiments/` | Design and verification experiments |
+| `docs/` | Specifications and design documents |
+| `results/` | Verification results and generated artifacts |
+| `tests/` | Standalone verification models (as needed) |
 
-### 2.2 ディレクトリの命名
+### 2.2 Directory Names
 
-原則として `snake_case` を使用する。
+Use `snake_case` by default.
 
 ```text
 access_control/
@@ -49,9 +52,9 @@ distributed_system/
 agent_security/
 ```
 
-### 2.3 大規模モデルの構造
+### 2.3 Large Model Structure
 
-モデルが大きくなった場合は、責務ごとにモジュールを分割する。
+As a model grows, split it into modules by responsibility.
 
 ```text
 models/
@@ -64,22 +67,22 @@ models/
     └── scenarios.als
 ```
 
-| ファイル | 責務 |
+| File | Responsibility |
 |---|---|
-| `booking.als` | エントリーポイント・検証コマンド |
-| `domain.als` | シグネチャ・関係 |
-| `constraints.als` | モデルの前提条件・制約 |
-| `transitions.als` | 状態遷移 |
-| `properties.als` | 検証対象の性質 |
-| `scenarios.als` | シミュレーションシナリオ |
+| `booking.als` | Entry point and verification commands |
+| `domain.als` | Signatures and relations |
+| `constraints.als` | Model assumptions and constraints |
+| `transitions.als` | State transitions |
+| `properties.als` | Properties to verify |
+| `scenarios.als` | Simulation scenarios |
 
-小規模モデルでは無理にファイルを分割しない。
+Keep small models in one file unless splitting them helps.
 
-## 3. ファイルとモジュール
+## 3. Files and Modules
 
-### 3.1 ファイル名
+### 3.1 File Names
 
-拡張子は `.als` とし、ファイル名には `snake_case` を使用する。
+Use the `.als` extension and name files in `snake_case`.
 
 ```text
 booking.als
@@ -88,9 +91,9 @@ access_control.als
 agent_permissions.als
 ```
 
-### 3.2 モジュール名
+### 3.2 Module Names
 
-モジュール名はファイル名およびモジュールの相対パスと一致させる。
+Match the module name to the file name and relative path.
 
 ```alloy
 module booking
@@ -100,9 +103,9 @@ module booking
 module booking/transitions
 ```
 
-### 3.3 インポートとエイリアス
+### 3.3 Imports and Aliases
 
-エイリアスには小文字を使用する。
+Use lowercase aliases.
 
 ```alloy
 open util/ordering[Event] as ord
@@ -110,15 +113,15 @@ open util/relation as rel
 open booking/domain as domain
 ```
 
-インポート解決の起点となるディレクトリを意識して構成する。
+Organize files with the base directory for import resolution in mind.
 
-## 4. 命名規則一覧
+## 4. Naming Conventions at a Glance
 
-| 対象 | 命名規則 | 例 |
+| Element | Convention | Example |
 |---|---|---|
-| ディレクトリ | snake_case | `access_control` |
-| ファイル | snake_case | `access_control.als` |
-| モジュール | snake_case | `access_control` |
+| Directory | snake_case | `access_control` |
+| File | snake_case | `access_control.als` |
+| Module | snake_case | `access_control` |
 | Signature | PascalCase | `UserAccount` |
 | Abstract Signature | PascalCase | `Status` |
 | Singleton Signature | PascalCase | `Active` |
@@ -135,9 +138,9 @@ open booking/domain as domain
 
 ## 5. Signature
 
-シグネチャには PascalCase を使用する。
+Use PascalCase for signatures.
 
-原則として単数形の名詞とする。
+Use singular nouns by default.
 
 ```alloy
 sig User {}
@@ -147,9 +150,9 @@ sig MessageQueue {}
 sig AccessToken {}
 ```
 
-シグネチャは集合を表すが、名前はその集合に属する要素の概念を表現する。
+A signature denotes a set. Name it after what an individual element represents.
 
-避ける例：
+Avoid names such as these.
 
 ```alloy
 sig Users {}
@@ -159,7 +162,7 @@ sig UserData {}
 
 ## 6. Abstract Signature・Singleton・Enum
 
-抽象シグネチャ、単一要素のシグネチャ、列挙値にも PascalCase を使用する。
+Use PascalCase for abstract signatures, singleton signatures, and enum values.
 
 ```alloy
 abstract sig Status {}
@@ -169,7 +172,7 @@ one sig Active extends Status {}
 one sig Cancelled extends Status {}
 ```
 
-状態や分類を表す名前には、名詞または形容詞を使用する。
+Use nouns or adjectives to name states and categories.
 
 ```alloy
 enum Permission {
@@ -179,7 +182,7 @@ enum Permission {
 }
 ```
 
-特別な理由がなければ、型名を各要素に繰り返さない。
+Repeat the type name in each element only when it serves a purpose.
 
 ```alloy
 // Recommended
@@ -189,11 +192,11 @@ one sig Active extends Status {}
 one sig ActiveStatus extends Status {}
 ```
 
-ただし、異なる分類間で名前が衝突する場合は、意味のある修飾語を追加する。
+If names collide across categories, add a meaningful qualifier.
 
 ## 7. Field・Relation
 
-フィールドおよび関係には camelCase を使用する。
+Use camelCase for fields and relations.
 
 ```alloy
 sig User {
@@ -203,14 +206,14 @@ sig User {
 }
 ```
 
-### 7.1 単数形と複数形
+### 7.1 Singular and Plural Names
 
-| Multiplicity | 原則 | 例 |
+| Multiplicity | Default | Example |
 |---|---|---|
-| `one` | 単数形 | `owner` |
-| `lone` | 単数形 | `parent` |
-| `set` | 複数形 | `members` |
-| `some` | 複数形 | `permissions` |
+| `one` | Singular | `owner` |
+| `lone` | Singular | `parent` |
+| `set` | Plural | `members` |
+| `some` | Plural | `permissions` |
 
 ```alloy
 sig Group {
@@ -220,7 +223,7 @@ sig Group {
 }
 ```
 
-ただし、関係そのものを表す場合は、動詞や関係名を使用してもよい。
+You can also use a verb or a name that describes the relation itself.
 
 ```alloy
 sig Node {
@@ -232,7 +235,7 @@ sig Node {
 
 ### 7.2 Mutable Field
 
-可変フィールドにも通常のフィールドと同じ命名規則を適用する。
+Follow the same naming rules for mutable fields.
 
 ```alloy
 sig Agent {
@@ -241,13 +244,13 @@ sig Agent {
 }
 ```
 
-可変であることは `var` が表現するため、名前に `mutable` や `var` を付ける必要はない。
+The keyword `var` indicates mutability, so leave `mutable` and `var` out of field names.
 
 ## 8. Fact
 
-Fact には PascalCase を使用する。
+Use PascalCase for facts.
 
-モデルの前提条件や制約の意味を表現する。
+Choose names that describe the model's assumptions or constraints.
 
 ```alloy
 fact UniqueOwnership {
@@ -256,7 +259,7 @@ fact UniqueOwnership {
 }
 ```
 
-推奨する名前：
+Recommended names
 
 ```text
 InitialState
@@ -267,7 +270,7 @@ StructuralConstraints
 NoCircularDependency
 ```
 
-避ける名前：
+Names to avoid
 
 ```text
 Fact1
@@ -276,15 +279,15 @@ Rule3
 CheckOwner
 ```
 
-Fact はモデルに課す制約であり、検証対象の Assertion とは区別する。
+Facts impose constraints on the model. Assertions state properties to verify.
 
 ## 9. Predicate
 
-Predicate には camelCase を使用する。
+Use camelCase for predicates.
 
-述語の役割に応じて、状態・条件・操作を表す名前を付ける。
+Choose a name that describes the state, condition, or action the predicate represents.
 
-### 9.1 状態・条件
+### 9.1 States and Conditions
 
 ```alloy
 pred isActive[b: Booking] {
@@ -292,21 +295,21 @@ pred isActive[b: Booking] {
 }
 ```
 
-推奨する接頭辞：
+Suggested prefixes
 
-| 接頭辞 | 意味 | 例 |
+| Prefix | Meaning | Example |
 |---|---|---|
-| `is` | 状態・性質 | `isActive` |
-| `has` | 所有・存在 | `hasPermission` |
-| `can` | 操作の実行可能性 | `canAccess` |
-| `allows` | 許可 | `allowsExecution` |
-| `requires` | 必要条件 | `requiresApproval` |
+| `is` | State or property | `isActive` |
+| `has` | Possession or existence | `hasPermission` |
+| `can` | Ability to perform an action | `canAccess` |
+| `allows` | Permission | `allowsExecution` |
+| `requires` | Prerequisite | `requiresApproval` |
 
-これらの接頭辞は必須ではない。自然な述語名を優先する。
+These prefixes are optional. Choose a name that reads naturally.
 
-### 9.2 状態遷移
+### 9.2 State Transitions
 
-状態遷移を表す Predicate には動詞を使用する。
+Use verbs for predicates that describe state transitions.
 
 ```alloy
 pred cancel[b: Booking] {
@@ -317,7 +320,7 @@ pred cancel[b: Booking] {
 }
 ```
 
-例：
+Examples
 
 ```text
 createBooking
@@ -330,9 +333,9 @@ acquireLock
 releaseLock
 ```
 
-### 9.3 特殊な Predicate
+### 9.3 Special-Purpose Predicates
 
-モデル全体の振る舞いに関する述語には、一般的な短い名前を使用する。
+Use short, conventional names for predicates that describe the overall behavior of the model.
 
 ```text
 init
@@ -344,9 +347,9 @@ invariant
 
 ## 10. Function
 
-Function には camelCase を使用する。
+Use camelCase for functions.
 
-Function が返す集合、関係、値の意味を名前にする。
+Name functions after the set, relation, or value they return.
 
 ```alloy
 fun activeBookings: set Booking {
@@ -355,12 +358,12 @@ fun activeBookings: set Booking {
 ```
 
 ```alloy
-fun resourcesOf[u: User]: set Re[118;1:3usource {
+fun resourcesOf[u: User]: set Resource {
   u.ownedResources
 }
 ```
 
-推奨する名前：
+Recommended names
 
 ```text
 activeUsers
@@ -371,7 +374,7 @@ reachableNodes
 pendingMessages
 ```
 
-命令的な操作ではないため、不要な `get` 接頭辞は避ける。
+Alloy functions describe values, so omit redundant `get` prefixes.
 
 ```text
 getActiveUsers  → activeUsers
@@ -381,9 +384,9 @@ getOwner        → ownerOf
 
 ## 11. Assertion
 
-Assertion には PascalCase を使用する。
+Use PascalCase for assertions.
 
-検証する性質を、宣言的な名前で表現する。
+Use a declarative name that states the property to verify.
 
 ```alloy
 assert CancelledBookingStaysCancelled {
@@ -397,7 +400,7 @@ assert CancelledBookingStaysCancelled {
 
 ### 11.1 Safety Property
 
-起こってはならないこと、常に成立すべき性質を表現する。
+Describe what must never happen or what must always hold.
 
 ```text
 NoDoubleBooking
@@ -410,7 +413,7 @@ CancelledBookingStaysCancelled
 
 ### 11.2 Liveness Property
 
-将来的に成立すべき性質を表現する。
+Describe what must eventually hold.
 
 ```text
 EveryRequestEventuallyCompletes
@@ -418,9 +421,9 @@ PendingMessageEventuallyDelivered
 AcquiredLockEventuallyReleased
 ```
 
-### 11.3 命名の原則
+### 11.3 Naming Principles
 
-検証方法ではなく、検証する性質を名前にする。
+Name each assertion after the property it verifies. Leave the verification method out of the name.
 
 ```text
 // Recommended
@@ -435,7 +438,7 @@ Assert1
 
 ## 12. Variable・Parameter
 
-変数と引数には camelCase を使用する。
+Use camelCase for variables and parameters.
 
 ```alloy
 pred canAccess[user: User, resource: Resource] {
@@ -443,16 +446,16 @@ pred canAccess[user: User, resource: Resource] {
 }
 ```
 
-スコープが狭く、型や意味が明確な場合は短い名前を使用してよい。
+Short names are fine when the scope is narrow and the type or meaning is clear.
 
 ```alloy
 all u: User |
   some u.assignedRoles
 ```
 
-一般的な短縮名：
+Common short names
 
-| 型 | 変数名 |
+| Type | Variable Name |
 |---|---|
 | `User` | `u` |
 | `Resource` | `r` |
@@ -464,7 +467,7 @@ all u: User |
 | `Permission` | `p` |
 | `Agent` | `a` |
 
-複数の同じ型を扱う場合は、役割に応じた名前を使用する。
+When several variables have the same type, name them according to their roles.
 
 ```alloy
 all disj source, target: Node |
@@ -473,16 +476,16 @@ all disj source, target: Node |
 
 ## 13. Temporal Logic
 
-Alloy 6 の時間論理では、現在状態と次状態をプライム演算子 `'` で区別する。
+In Alloy 6 temporal logic, the prime operator `'` distinguishes the next-state value from the current-state value.
 
 ```alloy
 b.status = Active
 b.status' = Cancelled
 ```
 
-### 13.1 現在状態と次状態
+### 13.1 Current and Next States
 
-原則として、次状態のためだけに別のフィールドを定義しない。
+In general, use the prime operator to refer to the next state of a field.
 
 ```alloy
 // Recommended
@@ -495,9 +498,9 @@ currentStatus: one Status,
 nextStatus: one Status
 ```
 
-実際に現在状態と予定状態の両方を保持するドメインであれば、別フィールドとして定義してよい。
+Separate fields are appropriate when the domain tracks both a current state and a planned state.
 
-### 13.2 初期状態
+### 13.2 Initial State
 
 ```alloy
 pred init {
@@ -506,7 +509,7 @@ pred init {
 }
 ```
 
-### 13.3 状態遷移
+### 13.3 State Transitions
 
 ```alloy
 pred step {
@@ -517,7 +520,7 @@ pred step {
 
 ### 13.4 Stuttering
 
-状態が変化しない遷移は `stutter` とする。
+Use `stutter` for a transition that leaves the state unchanged.
 
 ```alloy
 pred stutter {
@@ -525,9 +528,9 @@ pred stutter {
 }
 ```
 
-可変フィールドが複数存在する場合は、それぞれについて非変更条件を記述する。
+If there are several mutable fields, specify that each stays unchanged.
 
-### 13.5 モデル全体の振る舞い
+### 13.5 Overall Model Behavior
 
 ```alloy
 fact Behavior {
@@ -538,11 +541,11 @@ fact Behavior {
 
 ## 14. Run・Check Command
 
-コマンドに明示的なラベルを付ける場合は snake_case を使用する。
+Use snake_case for explicit command labels.
 
 ### 14.1 Run
 
-存在確認やシナリオの探索を表現する。
+Use `run` to check whether an instance exists or to explore a scenario.
 
 ```alloy
 run_cancel_scenario: run {
@@ -555,14 +558,14 @@ run_cancel_scenario: run {
 
 ### 14.2 Check
 
-検証対象を識別できる名前を使用する。
+Use a name that identifies the property being checked.
 
 ```alloy
 check_cancelled_stays_cancelled:
   check CancelledBookingStaysCancelled for 5
 ```
 
-小規模モデルではラベルを省略してよい。
+For small models, you can omit the label.
 
 ```alloy
 check CancelledBookingStaysCancelled for 5
@@ -570,18 +573,18 @@ check CancelledBookingStaysCancelled for 5
 
 ### 14.3 Scope
 
-スコープは必要に応じて明示する。
+Specify the scope as needed.
 
 ```alloy
 check CancelledBookingStaysCancelled
   for 5 but 1..10 steps
 ```
 
-検証結果を記録する場合は、使用したスコープや時間ステップ数も記録する。
+When recording verification results, also record the scope and the number of time steps used.
 
-## 15. Invariant の命名
+## 15. Naming Invariants
 
-不変条件を表す Predicate は、成立すべき条件を名前にする。
+Name an invariant predicate after the condition that must hold.
 
 ```alloy
 pred uniqueOwnership {
@@ -590,7 +593,7 @@ pred uniqueOwnership {
 }
 ```
 
-その不変条件を検証する Assertion は、性質として命名する。
+Name the assertion that verifies the invariant after the property it states.
 
 ```alloy
 assert OwnershipInvariantHolds {
@@ -598,23 +601,23 @@ assert OwnershipInvariantHolds {
 }
 ```
 
-以下の役割を混同しない。
+Each construct serves a different purpose.
 
-| 要素 | 役割 |
+| Construct | Role |
 |---|---|
-| `fact` | モデルの前提として課す制約 |
-| `pred` | 再利用可能な条件 |
-| `assert` | モデルから導かれるべき性質 |
-| `run` | 条件を満たすインスタンスの探索 |
-| `check` | Assertion の反例探索 |
+| `fact` | Imposes a constraint as a model assumption |
+| `pred` | Defines a reusable condition |
+| `assert` | States a property that should follow from the model |
+| `run` | Searches for an instance that satisfies a condition |
+| `check` | Searches for a counterexample to an assertion |
 
-検証したい性質を安易に Fact として定義しない。検証対象を前提に含めることで、自明な検証になる可能性がある。
+Use facts for assumptions. Adding a property you want to verify as a fact can make the check trivial.
 
-## 16. コメント
+## 16. Comments
 
-コメントには `//` または `/* ... */` を使用する。
+Use `//` or `/* ... */` for comments.
 
-コードの内容を繰り返すのではなく、設計意図や制約の理由を記述する。
+Use comments to explain design intent and the reasons for constraints. Avoid repeating what the code already says.
 
 ```alloy
 // Cancelled bookings must never be reactivated.
@@ -627,16 +630,16 @@ assert CancelledBookingStaysCancelled {
 }
 ```
 
-モデルに含まれる重要な仮定も明記する。
+Document important assumptions in the model.
 
 ```alloy
 // Assumption:
 // Bookings cannot be created or deleted during a trace.
 ```
 
-## 17. コードの配置順序
+## 17. Code Order
 
-原則として以下の順序で記述する。
+Use the following order by default.
 
 1. Module
 2. Import
@@ -647,9 +650,9 @@ assert CancelledBookingStaysCancelled {
 7. Assertion
 8. Run / Check
 
-Alloy の言語仕様による強制ではなく、モデルを読みやすくするための規約とする。
+This convention makes models easier to read. Alloy allows other orders.
 
-## 18. サンプルモデル
+## 18. Example Model
 
 ```alloy
 module booking
@@ -743,18 +746,18 @@ check CancelledBookingStaysCancelled
   for 5 but 1..10 steps
 ```
 
-## 19. 設計原則
+## 19. Design Principles
 
-- Signature は概念を表現する。
-- Field は関係を表現する。
-- Function は導出された値を表現する。
-- Predicate は条件や振る舞いを表現する。
-- Fact は前提条件を表現する。
-- Assertion は保証したい性質を表現する。
-- Run は可能性を探索する。
-- Check は反例を探索する。
+- Signatures represent concepts.
+- Fields represent relations.
+- Functions represent derived values.
+- Predicates express conditions and behavior.
+- Facts express assumptions.
+- Assertions state the properties the model should guarantee.
+- Run commands explore possible instances.
+- Check commands search for counterexamples.
 
-命名はコードの装飾ではなく、モデルの意味を明確にするために行う。
+Use names to make the model's meaning clear.
 
 ## 20. References
 
@@ -762,5 +765,3 @@ check CancelledBookingStaysCancelled
 - [Alloy Language Specification](https://alloytools.org/spec.html)
 - [Alloy Documentation](https://alloy.readthedocs.io/en/latest/)
 - [Formal Software Design with Alloy 6](https://haslab.github.io/formal-software-design/)
-
-

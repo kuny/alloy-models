@@ -2,7 +2,7 @@
 	all \
 	help \
 	models/booking.als \
-	models/trafficLight.als
+	models/traffic_light.als
 
 MODELS := models
 ALLOY := JDK_JAVA_OPTIONS="--enable-native-access=ALL-UNNAMED" alloy
@@ -15,15 +15,15 @@ ifeq ($(CMD),exec)
 
 all: \
 	models/booking.als \
-	models/trafficLight.als
+	models/traffic_light.als
 
 models/booking.als:
 	@echo "\n🐢 alloy $(CMD) models/booking.als 🐢"
 	@cd $(MODELS) && rm -rf booking && $(ALLOY) $(CMD) --solver $(SOLVER) -t $(TYP) booking.als
 
-models/trafficLight.als:
-	@echo "\n🐢 alloy $(CMD) models/trafficLight.als 🐢"
-	@cd $(MODELS) && rm -rf trafficLight && $(ALLOY) $(CMD) --solver $(SOLVER) -t $(TYP) trafficLight.als
+models/traffic_light.als:
+	@echo "\n🐢 alloy $(CMD) models/traffic_light.als 🐢"
+	@cd $(MODELS) && rm -rf traffic_light && $(ALLOY) $(CMD) --solver $(SOLVER) -t $(TYP) traffic_light.als
 
 
 else
@@ -35,8 +35,8 @@ models/booking.als:
 	@cd $(MODELS) && rm -rf booking && $(ALLOY) $(CMD) booking.als
 
 models/trafficLight.als:
-	@echo "\n🐢 alloy $(CMD) models/trafficLight.als 🐢"
-	@cd $(MODELS) && rm -rf trafficLight && $(ALLOY) $(CMD) trafficLight.als
+	@echo "\n🐢 alloy $(CMD) models/traffic_light.als 🐢"
+	@cd $(MODELS) && rm -rf traffic_light && $(ALLOY) $(CMD) traffic_light.als
 
 endif
 
@@ -46,7 +46,7 @@ all: help
 
 models/booking.als: help
 
-models/trafficLight.als: help
+models/traffic_light.als: help
 
 endif
 

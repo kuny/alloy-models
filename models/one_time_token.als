@@ -7,7 +7,7 @@
 // - トークンは Dormant（未発行）、Ready（有効）、Spent（使用済み）、Revoked（失効）のいずれか。
 // - 発行で Dormant → Ready、使用で Ready → Spent、失効で Ready → Revoked に遷移する。
 // - Spent と Revoked は終端状態で、以後変化しない。
-// - トークンの所有者は発行時に決まり、モデル内では変化しない。
+// - トークンの所有者はあらかじめ定まり、変化しな。
 
 module one_time_token
 

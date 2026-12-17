@@ -1,4 +1,4 @@
-module trafficLight
+module traffic_light
 
 open util/ordering[Time]
 
@@ -9,11 +9,11 @@ sig Time {
   light: one Color
 }
 
-fact initialState {
+fact InitialState {
   first.light = Red
 }
 
-fact transition {
+fact Transition {
   all t: Time - last |
     let t2 = t.next |
       (t.light = Red    => t2.light = Green) and
@@ -21,18 +21,18 @@ fact transition {
       (t.light = Yellow => t2.light = Red)
 }
 
-assert noInvalidColor {
+assert NoInvalidColor {
   all t: Time |
     t.light in Red + Green + Yellow
 }
 
-assert allTimeChangeColor {
+assert AllTimeChangeColor {
     all t: Time - last |
         let t2 = t.next |
         t.light != t2.light
 }
 
-assert notLightUp2Colors {
+assert NotLightUp2Colors {
     all t: Time |
         t.light = Red 
           => t.light != Green and t.light != Yellow
@@ -41,7 +41,7 @@ assert notLightUp2Colors {
                  else t.light != Red and t.light != Green
 }
 
-check noInvalidColor for 6 expect 0
-check allTimeChangeColor for 6 expect 0
-check notLightUp2Colors for 6 expect 0
+check NoInvalidColor for 6 expect 0
+check AllTimeChangeColor for 6 expect 0
+check NotLightUp2Colors for 6 expect 0
 run {} for 6 expect 1

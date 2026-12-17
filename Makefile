@@ -37,7 +37,7 @@ models/booking.als:
 	@echo "\n🐢 alloy $(CMD) models/booking.als 🐢"
 	@cd $(MODELS) && rm -rf booking && $(ALLOY) $(CMD) booking.als
 
-models/trafficLight.als:
+models/traffic_light.als:
 	@echo "\n🐢 alloy $(CMD) models/traffic_light.als 🐢"
 	@cd $(MODELS) && rm -rf traffic_light && $(ALLOY) $(CMD) traffic_light.als
 

@@ -3,7 +3,8 @@
 	check \
 	help \
 	models/booking.als \
-	models/traffic_light.als
+	models/traffic_light.als \
+	models/one_time_token.als
 
 MODELS := models
 ALLOY := JDK_JAVA_OPTIONS="--enable-native-access=ALL-UNNAMED" alloy
@@ -16,7 +17,8 @@ ifeq ($(CMD),exec)
 
 all: \
 	models/booking.als \
-	models/traffic_light.als
+	models/traffic_light.als \
+	models/one_time_token.als
 
 check:
 	@python3 check_conventions.py 
@@ -28,6 +30,10 @@ models/booking.als:
 models/traffic_light.als:
 	@echo "\n🐢 alloy $(CMD) models/traffic_light.als 🐢"
 	@cd $(MODELS) && rm -rf traffic_light && $(ALLOY) $(CMD) --solver $(SOLVER) -t $(TYP) traffic_light.als
+
+models/one_time_token.als:
+	@echo "\n🐢 alloy $(CMD) models/one_time_token.als 🐢"
+	@cd $(MODELS) && rm -rf one_time_token && $(ALLOY) $(CMD) --solver $(SOLVER) -t $(TYP) one_time_token.als
 
 
 else
@@ -41,6 +47,11 @@ models/booking.als:
 models/traffic_light.als:
 	@echo "\n🐢 alloy $(CMD) models/traffic_light.als 🐢"
 	@cd $(MODELS) && rm -rf traffic_light && $(ALLOY) $(CMD) traffic_light.als
+
+models/one_time_token.als:
+	@echo "\n🐢 alloy $(CMD) models/one_time_token.als 🐢"
+	@cd $(MODELS) && rm -rf one_time_token && $(ALLOY) $(CMD) one_time_token.als
+
 
 endif
 

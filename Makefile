@@ -1,5 +1,6 @@
 .PHONY: \
 	all \
+	check \
 	help \
 	models/booking.als \
 	models/traffic_light.als
@@ -18,7 +19,7 @@ all: \
 	models/traffic_light.als
 
 check:
-	python3 check_conventions.py 
+	@python3 check_conventions.py 
 
 models/booking.als:
 	@echo "\n🐢 alloy $(CMD) models/booking.als 🐢"

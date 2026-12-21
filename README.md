@@ -5,3 +5,46 @@ You’ll learn Alloy notation by reading the code—including models generated b
 
 Alloy 6 の小さなモデルを使って、状態・遷移・不変条件を考えるための実験用リポジトリです。
 AI (ChatGPT)が生成したモデルも含め、コードを読み、実行結果を確かめ、自分のモデル化の仕方と比べながら Alloy の表現を学びます。
+
+## Models / モデル一覧
+
+| Model | Description | 概要 |
+| --- | --- | --- |
+| [traffic_light.als](models/traffic_light.als) | Traffic light transitions using ordered time. | 順序づけられた時刻による信号機の状態遷移 |
+| [booking.als](models/booking.als) | Meeting room reservations, cancellation history, and prevention of double booking. | 会議室の予約・取消履歴と二重予約の防止 |
+| [one_time_token.als](models/one_time_token.als) | One-time token lifecycle and terminal state invariants. | 使い捨てトークンのライフサイクルと終端状態の不変条件 |
+| [sokoban.als](models/sokoban.als) | Sokoban moves, box pushes, and goal reachability. | 倉庫番の移動・箱押し・ゴールへの到達可能性 |
+
+See also the [Sokoban model notes / 倉庫番モデルの解説（日本語）](models/sokoban_readme.md).
+
+## Getting started / 実行方法
+
+Install [Alloy 6](https://alloytools.org/) and make sure the `alloy` command is available on your PATH to use the Makefile. The convention checker requires Python 3.
+
+Makefile を使うには Alloy 6 をインストールし、`alloy` コマンドに PATH を通してください。規約チェックには Python 3 が必要です。
+
+```sh
+make                              # Run all models / 全モデルを実行
+make models/booking.als           # Run one model / 個別モデルを実行
+make models/booking.als CMD=gui   # Open the Analyzer / GUI で開く
+make check                        # Check conventions / 規約チェック
+```
+
+By default, the Makefile runs the models using MiniSat and writes JSON results to a directory under `models/` named after each model. Each run replaces the corresponding output directory.
+
+デフォルトでは MiniSat でモデルを実行し、`models/` 以下のモデル名と同じディレクトリに JSON 形式で結果を出力します。実行するたびに対象の出力ディレクトリが作り直されます。
+
+In Alloy, `run` searches for an instance satisfying the model, and `check` searches for a counterexample to an assertion. The commands in these models include expected results (`expect`). An absence of counterexamples applies to the scope explored by the Analyzer.
+
+Alloy の `run` はモデルを満たすインスタンスを探索し、`check` は表明（assertion）の反例を探索します。各モデルのコマンドには期待する結果（`expect`）を記述しています。反例が見つからないという結果は、Analyzer が探索した範囲における結果です。
+
+## Conventions / 規約
+
+- [Modeling conventions (English)](CONVENTIONS.md)
+- [モデリング規約（日本語）](CONVENTIONS.ja.md)
+
+## License / ライセンス
+
+This repository is licensed under the [MIT License](LICENSE).
+
+このリポジトリは [MIT ライセンス](LICENSE) で公開しています。

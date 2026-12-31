@@ -10,7 +10,8 @@
 	models/capability/acl_vs_capability.als \
 	models/capability/unforgeability.als \
 	models/capability/unforgeability.als \
-	models/capability/grant_and_invoke.als
+	models/capability/grant_and_invoke.als \
+	models/capability/delegation.als
 
 MODELS := models
 ALLOY := JDK_JAVA_OPTIONS="--enable-native-access=ALL-UNNAMED" alloy
@@ -29,7 +30,8 @@ all: \
 	models/capability/basics.als \
 	models/capability/acl_vs_capability.als \
 	models/capability/unforgeability.als \
-	models/capability/grant_and_invoke.als
+	models/capability/grant_and_invoke.als \
+	models/capability/delegation.als
 
 check:
 	@python3 check_conventions.py 
@@ -65,6 +67,11 @@ models/capability/unforgeability.als:
 models/capability/grant_and_invoke.als:
 	@echo "\n🐢 alloy $(CMD) models/capability/grant_and_invoke.als 🐢"
 	@cd $(MODELS)/capability && rm -rf grant_and_invoke && $(ALLOY) $(CMD) --solver $(SOLVER) -t $(TYP) grant_and_invoke.als
+
+models/capability/delegation.als:
+	@echo "\n🐢 alloy $(CMD) models/capability/delegation.als 🐢"
+	@cd $(MODELS)/capability && rm -rf delegation && $(ALLOY) $(CMD) --solver $(SOLVER) -t $(TYP) delegation.als
+
 
 else
 
@@ -102,6 +109,10 @@ models/capability/grant_and_invoke.als:
 	@echo "\n🐢 alloy $(CMD) models/capability/grant_and_invoke.als 🐢"
 	@cd $(MODELS)/capability && rm -rf grant_and_invoke && $(ALLOY) $(CMD) grant_and_invoke.als
 
+models/capability/delegation.als:
+	@echo "\n🐢 alloy $(CMD) models/capability/delegation.als 🐢"
+	@cd $(MODELS)/capability && rm -rf delegation && $(ALLOY) $(CMD) delegation.als
+
 
 
 endif
@@ -123,6 +134,10 @@ models/capability/basics.als: help
 models/capability/acl_vs_capability.als: help
 
 models/capability/unforgeability.als: help
+
+models/capability/grant_and_invoke.als: help
+
+models/capability/delegation.als: help
 
 endif
 

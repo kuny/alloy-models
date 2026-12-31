@@ -9,7 +9,6 @@
 	models/capability/basics.als \
 	models/capability/acl_vs_capability.als \
 	models/capability/unforgeability.als \
-	models/capability/unforgeability.als \
 	models/capability/grant_and_invoke.als \
 	models/capability/delegation.als
 

@@ -6,6 +6,7 @@
 	models/traffic_light.als \
 	models/one_time_token.als \
 	models/sokoban.als \
+	models/editing_permissions.als \
 	models/capability/basics.als \
 	models/capability/acl_vs_capability.als \
 	models/capability/unforgeability.als \
@@ -26,6 +27,7 @@ all: \
 	models/traffic_light.als \
 	models/one_time_token.als \
 	models/sokoban.als \
+	models/editing_permissions.als \
 	models/capability/basics.als \
 	models/capability/acl_vs_capability.als \
 	models/capability/unforgeability.als \
@@ -50,6 +52,11 @@ models/one_time_token.als:
 models/sokoban.als:
 	@echo "\n🐢 alloy $(CMD) models/sokoban.als 🐢"
 	@cd $(MODELS) && rm -rf sokoban && $(ALLOY) $(CMD) --solver $(SOLVER) -t $(TYP) sokoban.als
+
+models/editing_permissions.als:
+	@echo "\n🐢 alloy $(CMD) models/editing_permissions.als 🐢"
+	@cd $(MODELS) && rm -rf editing_permissions && $(ALLOY) $(CMD) --solver $(SOLVER) -t $(TYP) editing_permissions.als
+
 
 models/capability/basics.als:
 	@echo "\n🐢 alloy $(CMD) models/capability/basics.als 🐢"
@@ -92,6 +99,11 @@ models/sokoban.als:
 	@echo "\n🐢 alloy $(CMD) models/sokoban.als 🐢"
 	@cd $(MODELS) && rm -rf sokoban && $(ALLOY) $(CMD) sokoban.als
 
+models/editing_permissions.als:
+	@echo "\n🐢 alloy $(CMD) models/editing_permissions.als 🐢"
+	@cd $(MODELS) && rm -rf editing_permissions && $(ALLOY) $(CMD) editing_permissions.als
+
+
 models/capability/basics.als:
 	@echo "\n🐢 alloy $(CMD) models/capability/basics.als 🐢"
 	@cd $(MODELS)/capability && rm -rf basics && $(ALLOY) $(CMD) basics.als
@@ -112,8 +124,6 @@ models/capability/delegation.als:
 	@echo "\n🐢 alloy $(CMD) models/capability/delegation.als 🐢"
 	@cd $(MODELS)/capability && rm -rf delegation && $(ALLOY) $(CMD) delegation.als
 
-
-
 endif
 
 else
@@ -127,6 +137,8 @@ models/traffic_light.als: help
 models/one_time_token.als: help
 
 models/sokoban.als: help
+
+models/editing_permissions.als: help
 
 models/capability/basics.als: help
 

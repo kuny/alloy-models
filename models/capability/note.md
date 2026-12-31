@@ -1,0 +1,17 @@
+3つとも確認しました。Analyzerは全部expect通り、規約チェックも7モデル違反なしです。
+
+1. basics.als
+Claudeだけが「CodexInboxへSendできる」ケイパビリティを持ち、Museは何も持たない世界です。許可されるのは、提示したケイパビリティを本人が保持し、宛先と操作がその範囲内にあるときだけ。checkで「AllowになるのはClaude→CodexInboxへのSendだけ」が反例なしでした。
+
+2. acl_vs_capability.als
+ここが一番面白いです。ClaudeはCodexInboxにもMuseInboxにもACL上は許可されています。でもReviewタスクにはToCodexしか渡していない。
+ACL判定ではReviewでもMuseInboxへ行けてしまう反例が出ました（expect 1通り）。ケイパビリティ判定では反例なしです。
+つまりACLは「誰か」しか見ないのでタスクの目的を区別できない。ケイパビリティはタスクごとに権限を絞れる、という対比になっています。
+
+3. unforgeability.als
+ハンドルH3はただの名前で、実体は各エージェントのスロット表が決めます。同じH3でもClaudeではToCodex、MuseではToClaudeに解決され、MuseのH4は空で失敗します。名前を真似ても他人の権限にはならない、という形です。
+
+注意点が2つあります。
+
+- 3つとも静的なモデルで、委譲・失効・状態遷移はまだありません。特にunforgeabilityは「スロット表を書き換える操作自体が無い」ことで成り立っているので、攻撃者が何かするモデルにはなっていません。
+- Makefileの不正なCMD分岐にunforgeabilityのターゲットが抜けています。実害は小さいですが、揃えた方が綺麗です。

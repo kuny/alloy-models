@@ -2,5 +2,6 @@ booking/
 traffic_light/
 one_time_token/
 sokoban/
-
 editing_permissions/
+retry_after_timeout/
+

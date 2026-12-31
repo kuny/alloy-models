@@ -7,6 +7,7 @@
 	models/one_time_token.als \
 	models/sokoban.als \
 	models/editing_permissions.als \
+	models/retry_after_timeout.als \
 	models/capability/basics.als \
 	models/capability/acl_vs_capability.als \
 	models/capability/unforgeability.als \
@@ -28,6 +29,7 @@ all: \
 	models/one_time_token.als \
 	models/sokoban.als \
 	models/editing_permissions.als \
+	models/retry_after_timeout.als \
 	models/capability/basics.als \
 	models/capability/acl_vs_capability.als \
 	models/capability/unforgeability.als \
@@ -56,6 +58,11 @@ models/sokoban.als:
 models/editing_permissions.als:
 	@echo "\n🐢 alloy $(CMD) models/editing_permissions.als 🐢"
 	@cd $(MODELS) && rm -rf editing_permissions && $(ALLOY) $(CMD) --solver $(SOLVER) -t $(TYP) editing_permissions.als
+
+models/retry_after_timeout.als:
+	@echo "\n🐢 alloy $(CMD) models/retry_after_timeout.als 🐢"
+	@cd $(MODELS) && rm -rf retry_after_timeout && $(ALLOY) $(CMD) --solver $(SOLVER) -t $(TYP) retry_after_timeout.als
+
 
 
 models/capability/basics.als:
@@ -103,6 +110,11 @@ models/editing_permissions.als:
 	@echo "\n🐢 alloy $(CMD) models/editing_permissions.als 🐢"
 	@cd $(MODELS) && rm -rf editing_permissions && $(ALLOY) $(CMD) editing_permissions.als
 
+models/retry_after_timeout.als:
+	@echo "\n🐢 alloy $(CMD) models/retry_after_timeout.als 🐢"
+	@cd $(MODELS) && rm -rf retry_after_timeout && $(ALLOY) $(CMD) retry_after_timeout.als
+
+
 
 models/capability/basics.als:
 	@echo "\n🐢 alloy $(CMD) models/capability/basics.als 🐢"
@@ -139,6 +151,8 @@ models/one_time_token.als: help
 models/sokoban.als: help
 
 models/editing_permissions.als: help
+
+models/retry_after_timeout.als: help
 
 models/capability/basics.als: help
 

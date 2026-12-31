@@ -6,7 +6,9 @@
 	models/traffic_light.als \
 	models/one_time_token.als \
 	models/sokoban.als \
-	models/capability/basics.als
+	models/capability/basics.als \
+	models/capability/acl_vs_capability.als \
+	models/capability/unforgeability.als
 
 MODELS := models
 ALLOY := JDK_JAVA_OPTIONS="--enable-native-access=ALL-UNNAMED" alloy
@@ -22,7 +24,9 @@ all: \
 	models/traffic_light.als \
 	models/one_time_token.als \
 	models/sokoban.als \
-	models/capability/basics.als
+	models/capability/basics.als \
+	models/capability/acl_vs_capability.als \
+	models/capability/unforgeability.als
 
 check:
 	@python3 check_conventions.py 
@@ -46,6 +50,15 @@ models/sokoban.als:
 models/capability/basics.als:
 	@echo "\n🐢 alloy $(CMD) models/capability/basics.als 🐢"
 	@cd $(MODELS)/capability && rm -rf basics && $(ALLOY) $(CMD) --solver $(SOLVER) -t $(TYP) basics.als
+
+models/capability/acl_vs_capability.als:
+	@echo "\n🐢 alloy $(CMD) models/capability/acl_vs_capability.als 🐢"
+	@cd $(MODELS)/capability && rm -rf acl_vs_capability && $(ALLOY) $(CMD) --solver $(SOLVER) -t $(TYP) acl_vs_capability.als
+
+models/capability/unforgeability.als:
+	@echo "\n🐢 alloy $(CMD) models/capability/unforgeability.als 🐢"
+	@cd $(MODELS)/capability && rm -rf unforgeability && $(ALLOY) $(CMD) --solver $(SOLVER) -t $(TYP) unforgeability.als
+
 
 else
 
@@ -71,6 +84,14 @@ models/capability/basics.als:
 	@echo "\n🐢 alloy $(CMD) models/capability/basics.als 🐢"
 	@cd $(MODELS)/capability && rm -rf basics && $(ALLOY) $(CMD) basics.als
 
+models/capability/acl_vs_capability.als:
+	@echo "\n🐢 alloy $(CMD) models/capability/acl_vs_capability.als 🐢"
+	@cd $(MODELS)/capability && rm -rf acl_vs_capability && $(ALLOY) $(CMD) acl_vs_capability.als
+
+models/capability/unforgeability.als:
+	@echo "\n🐢 alloy $(CMD) models/capability/unforgeability.als 🐢"
+	@cd $(MODELS)/capability && rm -rf unforgeability && $(ALLOY) $(CMD) unforgeability.als
+
 
 endif
 
@@ -87,6 +108,8 @@ models/one_time_token.als: help
 models/sokoban.als: help
 
 models/capability/basics.als: help
+
+models/capability/acl_vs_capability.als: help
 
 endif
 

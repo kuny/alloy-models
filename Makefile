@@ -5,7 +5,8 @@
 	models/booking.als \
 	models/traffic_light.als \
 	models/one_time_token.als \
-	models/sokoban.als
+	models/sokoban.als \
+	models/capability/basics.als
 
 MODELS := models
 ALLOY := JDK_JAVA_OPTIONS="--enable-native-access=ALL-UNNAMED" alloy
@@ -20,7 +21,8 @@ all: \
 	models/booking.als \
 	models/traffic_light.als \
 	models/one_time_token.als \
-	models/sokoban.als
+	models/sokoban.als \
+	models/capability/basics.als
 
 check:
 	@python3 check_conventions.py 
@@ -41,7 +43,9 @@ models/sokoban.als:
 	@echo "\n🐢 alloy $(CMD) models/sokoban.als 🐢"
 	@cd $(MODELS) && rm -rf sokoban && $(ALLOY) $(CMD) --solver $(SOLVER) -t $(TYP) sokoban.als
 
-
+models/capability/basics.als:
+	@echo "\n🐢 alloy $(CMD) models/capability/basics.als 🐢"
+	@cd $(MODELS)/capability && rm -rf basics && $(ALLOY) $(CMD) --solver $(SOLVER) -t $(TYP) basics.als
 
 else
 
@@ -63,6 +67,11 @@ models/sokoban.als:
 	@echo "\n🐢 alloy $(CMD) models/sokoban.als 🐢"
 	@cd $(MODELS) && rm -rf sokoban && $(ALLOY) $(CMD) sokoban.als
 
+models/capability/basics.als:
+	@echo "\n🐢 alloy $(CMD) models/capability/basics.als 🐢"
+	@cd $(MODELS)/capability && rm -rf basics && $(ALLOY) $(CMD) basics.als
+
+
 endif
 
 else
@@ -76,6 +85,8 @@ models/traffic_light.als: help
 models/one_time_token.als: help
 
 models/sokoban.als: help
+
+models/capability/basics.als: help
 
 endif
 
